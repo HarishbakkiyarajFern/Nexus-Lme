@@ -18,7 +18,7 @@
             <!-- OUTPUT COLLECTIONS -->
             <property
                 name="incomeList"
-                type="@salesforce/schema/Income__c[]"-
+                type="@salesforce/schema/Income__c[]"
                 label="Income Collection"
                 role="outputOnly" />
 

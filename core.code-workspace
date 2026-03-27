@@ -1,19 +1,19 @@
 {
   "folders": [
     {
-      "path": "c:/Users/Admin/Desktop/Nexus LME project"
+      "path": "c:/Users/Admin/Desktop/Nexus-Lme"
     }
   ],
   "settings": {
     "eslint.workingDirectories": [
-      "c:/Users/Admin/Desktop/Nexus LME project"
+      "c:/Users/Admin/Desktop/Nexus-Lme"
     ],
     "eslint.validate": [
       "javascript",
       "typescript"
     ],
     "eslint.options": {
-      "overrideConfigFile": "c:\\Users\\Admin\\Desktop\\Nexus LME project\\.eslintrc.json"
+      "overrideConfigFile": "c:\\Users\\Admin\\Desktop\\Nexus-Lme\\.eslintrc.json"
     }
   }
 }
