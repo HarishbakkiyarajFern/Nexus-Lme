@@ -1,0 +1,170 @@
+<template>
+    <lightning-card title="Financial Details">
+
+        <!-- ================= INCOME ================= -->
+        <div class="slds-box slds-m-bottom_medium">
+            <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                <h3 class="slds-text-heading_small">Income</h3>
+                <lightning-button label="Add Income" onclick={addIncome}></lightning-button>
+            </div>
+
+            <template for:each={incomes} for:item="inc" for:index="index">
+                <div key={inc.id} class="slds-grid slds-gutters slds-m-bottom_small">
+
+                    <div class="slds-col">
+                        <lightning-input
+                            label="Income Source"
+                            type="text"
+                            name="source"
+                            data-index={index}
+                            value={inc.source}
+                            onchange={handleIncomeChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning-input
+                            label="Monthly Amount"
+                            type="number"
+                            formatter="currency"
+                            step="0.01"
+                            name="amount"
+                            data-index={index}
+                            value={inc.amount}
+                            onchange={handleIncomeChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-align_absolute-center">
+                        <lightning-button-icon
+                            icon-name="utility:delete"
+                            alternative-text="Delete"
+                            data-index={index}
+                            onclick={removeIncome}>
+                        </lightning-button-icon>
+                    </div>
+
+                </div>
+            </template>
+        </div>
+
+        <!-- ================= ASSETS ================= -->
+        <div class="slds-box slds-m-bottom_medium">
+            <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                <h3 class="slds-text-heading_small">Assets</h3>
+                <lightning-button label="Add Asset" onclick={addAsset}></lightning-button>
+            </div>
+
+            <template for:each={assets} for:item="ast" for:index="index">
+                <div key={ast.id} class="slds-grid slds-gutters slds-m-bottom_small">
+
+                    <div class="slds-col">
+                        <lightning-combobox
+                            label="Asset Type"
+                            name="type"
+                            data-index={index}
+                            value={ast.type}
+                            options={assetTypeOptions}
+                            onchange={handleAssetChange}>
+                        </lightning-combobox>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning-input
+                            label="Estimated Value"
+                            type="number"
+                            formatter="currency"
+                            step="0.01"
+                            name="value"
+                            data-index={index}
+                            value={ast.value}
+                            onchange={handleAssetChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning-input
+                            label="Description"
+                            type="text"
+                            name="description"
+                            data-index={index}
+                            value={ast.description}
+                            onchange={handleAssetChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-align_absolute-center">
+                        <lightning-button-icon
+                            icon-name="utility:delete"
+                            alternative-text="Delete"
+                            data-index={index}
+                            onclick={removeAsset}>
+                        </lightning-button-icon>
+                    </div>
+
+                </div>
+            </template>
+        </div>
+
+        <!-- ================= LIABILITIES ================= -->
+        <div class="slds-box slds-m-bottom_medium">
+            <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                <h3 class="slds-text-heading_small">Liabilities</h3>
+                <lightning-button label="Add Liability" onclick={addLiability}></lightning-button>
+            </div>
+
+            <template for:each={liabilities} for:item="liab" for:index="index">
+                <div key={liab.id} class="slds-grid slds-gutters slds-m-bottom_small">
+
+                    <div class="slds-col">
+                        <lightning-combobox
+                            label="Liability Type"
+                            name="type"
+                            data-index={index}
+                            value={liab.type}
+                            options={liabilityTypeOptions}
+                            onchange={handleLiabilityChange}>
+                        </lightning-combobox>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning-input
+                            label="Amount Owed"
+                            type="number"
+                            formatter="currency"
+                            step="0.01"
+                            name="amount"
+                            data-index={index}
+                            value={liab.amount}
+                            onchange={handleLiabilityChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning-input
+                            label="Monthly Payment"
+                            type="number"
+                            formatter="currency"
+                            step="0.01"
+                            name="payment"
+                            data-index={index}
+                            value={liab.payment}
+                            onchange={handleLiabilityChange}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-align_absolute-center">
+                        <lightning-button-icon
+                            icon-name="utility:delete"
+                            alternative-text="Delete"
+                            data-index={index}
+                            onclick={removeLiability}>
+                        </lightning-button-icon>
+                    </div>
+
+                </div>
+            </template>
+        </div>
+
+    </lightning-card>
+</template>
