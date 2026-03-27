@@ -1,0 +1,28 @@
+<template>
+    <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center slds-p-around_large" style="height: 50vh;">
+        
+        <!-- Half width container -->
+        <div class="slds-col slds-size_2-of-2 slds-large-size_2-of-2" style="height:25vh">
+            
+            <!-- Card -->
+            <div class="slds-box slds-box_x-large slds-theme_default slds-text-align_center">
+                
+                <h1 class="slds-text-heading_large slds-m-bottom_small">
+                    Welcome to Nexus page
+                </h1>
+                
+                <p class="slds-text-body_regular slds-m-bottom_medium">
+                    We're glad to have you here.
+                </p>
+
+                <lightning-button 
+                    label="Get Started" 
+                    variant="brand"
+                    onclick={handleClick}>
+                </lightning-button>
+
+            </div>
+        </div>
+
+    </div>
+</template>
